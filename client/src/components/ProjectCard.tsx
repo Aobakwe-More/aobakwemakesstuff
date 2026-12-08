@@ -17,9 +17,12 @@ import { Button } from "@/components/ui/button";
 interface ProjectCardProps {
   project: Project;
   index: number;
+  variant?: "default" | "feature";
+  reverse?: boolean;
 }
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project, index, variant = "default", reverse = false }: ProjectCardProps) {
+  const isFeature = variant === "feature";
   const [isHovered, setIsHovered] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -53,13 +56,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.1, duration: 0.5 }}
-          className="group relative cursor-pointer break-inside-avoid mb-8"
+          className={isFeature ? "group relative cursor-pointer" : "group relative cursor-pointer break-inside-avoid mb-8"}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          <div className="relative overflow-hidden rounded-xl border border-white/5 bg-[#1a1a1a] shadow-lg transition-all duration-500 hover:shadow-2xl hover:shadow-[#66ff00]/20 hover:-translate-y-2 hover:border-[#66ff00]/50">
+          <div className={`relative overflow-hidden rounded-xl border border-white/5 bg-[#1a1a1a] shadow-lg transition-all duration-500 hover:shadow-2xl hover:shadow-[#66ff00]/20 hover:-translate-y-2 hover:border-[#66ff00]/50 ${isFeature ? "md:grid md:grid-cols-5" : ""}`}>
             {/* Image/Thumbnail */}
-            <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+            <div className={`relative aspect-[4/3] overflow-hidden bg-muted ${isFeature ? `md:col-span-3 ${reverse ? "md:order-2" : ""}` : ""}`}>
               {project.thumbnailUrl ? (
                 <img
                   src={project.thumbnailUrl}
@@ -92,14 +95,28 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </div>
 
             {/* Content Preview */}
-            <div className="p-5">
-              <h3 className="text-xl font-bold font-display tracking-tight group-hover:text-[#66ff00] transition-colors">
-                {project.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
-                {project.description}
-              </p>
-            </div>
+            {isFeature ? (
+              <div className={`p-6 md:p-10 md:col-span-2 flex flex-col justify-center ${reverse ? "md:order-1" : ""}`}>
+                <h3 className="text-2xl md:text-3xl font-bold font-display tracking-tight group-hover:text-[#66ff00] transition-colors">
+                  {project.title}
+                </h3>
+                <p className="mt-4 text-sm md:text-base leading-relaxed text-muted-foreground">
+                  {project.description}
+                </p>
+                <p className="mt-6 text-[11px] tracking-widest uppercase text-[#66ff00]">
+                  View {galleryImages.length} images
+                </p>
+              </div>
+            ) : (
+              <div className="p-5">
+                <h3 className="text-xl font-bold font-display tracking-tight group-hover:text-[#66ff00] transition-colors">
+                  {project.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
+                  {project.description}
+                </p>
+              </div>
+            )}
           </div>
         </motion.div>
       </DialogTrigger>
