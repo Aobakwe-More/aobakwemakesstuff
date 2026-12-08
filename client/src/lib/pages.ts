@@ -11,7 +11,7 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
   "/graphics": {
     title: "Graphics | Aobakwe Makes Stuff",
     description:
-      "Logos, brand identities, publication design and church media by Aobakwe More, including work for WeThinkCode_, Grace Empowered Church and Mkholo.",
+      "Logos, brand identities, publication design and church media by Aobakwe More, including work for Nelson Jantjie Ultrasound, WeThinkCode_ and Grace Empowered Church.",
   },
   "/video": {
     title: "Video Edits | Aobakwe Makes Stuff",

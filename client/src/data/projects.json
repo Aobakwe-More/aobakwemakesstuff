@@ -1,5 +1,26 @@
 [
       {
+        "title": "Nelson Jantjie Ultrasound Diagnostics",
+        "description": "Branding and print for a new mobile ultrasound practice serving Botshabelo and Thaba Nchu. I designed the logo, a trifold brochure, A1 posters and a car sticker. The brochure and posters come in English and Sesotho so they reach the patients who'll actually read them, with the Sesotho version built from the client's own translation.",
+        "type": "graphic",
+        "mediaUrl": "/img/nj-posters-wall-pair.webp",
+        "thumbnailUrl": "/img/nj-posters-wall-pair.webp",
+        "featured": true,
+        "tags": ["Logos"],
+        "gallery": [
+          "/img/nj-posters-wall-pair.webp",
+          "/img/nj-posters-table.webp",
+          "/img/nj-poster-english.webp",
+          "/img/nj-poster-sesotho.webp",
+          "/img/nj-brochure-english-outside.webp",
+          "/img/nj-brochure-english-inside.webp",
+          "/img/nj-brochure-sesotho-outside.webp",
+          "/img/nj-brochure-sesotho-inside.webp",
+          "/img/nj-car-sticker-icons.webp",
+          "/img/nj-car-sticker-list.webp"
+        ]
+      },
+      {
         "title": "Amanda Hendricks Logo",
         "description": "Branding and logo design for Amanda Hendricks Ultrasound Diagnostics. A clean, professional medical visual identity that balances clinical precision with a compassionate touch.",
         "type": "graphic",
