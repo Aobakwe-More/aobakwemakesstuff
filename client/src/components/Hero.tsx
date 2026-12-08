@@ -11,18 +11,18 @@ export function Hero() {
         <img 
           src={abkPhoto} 
           alt="Portrait of Aobakwe More" 
-          className="w-full h-full object-cover opacity-80 object-[center_top] md:object-center"
+          className="w-full h-full object-cover opacity-80 object-[center_top]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/40" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-black md:hidden" />
       </div>
 
       {/* Top Logo Section */}
-      <div className="relative z-20 text-center w-full mt-[11svh] md:-mt-10">
+      <div className="relative z-20 text-center w-full mt-[11svh] md:-mt-4">
         <img 
           src={amsLogo} 
           alt="Aobakwe Makes Stuff" 
-          className="h-24 md:h-48 mx-auto object-contain"
+          className="h-24 md:h-36 mx-auto object-contain"
         />
       </div>
 
