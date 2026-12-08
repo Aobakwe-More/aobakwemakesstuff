@@ -1,3 +1,4 @@
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -7,6 +8,7 @@ import { PageHero } from "@/components/PageHero";
 import graphicsVideo from "@assets/website_makes_graphics_1768047856231.mp4";
 
 export default function Graphics() {
+  usePageMeta("/graphics");
   const { data: projects, isLoading } = useProjects();
   
   const scrollToSection = (id: string) => {
@@ -204,12 +206,12 @@ export default function Graphics() {
               className="flex items-stretch gap-2 px-12 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth"
             >
               {[
-                "/attached_assets/Google_Display_Ads_Mockup_page-0001_1768299035157.jpg",
-                "/attached_assets/Google_Display_Ads_Mockup_page-0002_1768299035159.jpg",
-                "/attached_assets/Google_Display_Ads_Mockup_page-0003_1768299035160.jpg",
-                "/attached_assets/Google_Display_Ads_Mockup_page-0004_1768299035161.jpg",
-                "/attached_assets/Google_Display_Ads_Mockup_page-0005_1768299035162.jpg",
-                "/attached_assets/Google_Display_Ads_Mockup_page-0006_1768299035163.jpg"
+                "/img/Google_Display_Ads_Mockup_page-0001_1768299035157.webp",
+                "/img/Google_Display_Ads_Mockup_page-0002_1768299035159.webp",
+                "/img/Google_Display_Ads_Mockup_page-0003_1768299035160.webp",
+                "/img/Google_Display_Ads_Mockup_page-0004_1768299035161.webp",
+                "/img/Google_Display_Ads_Mockup_page-0005_1768299035162.webp",
+                "/img/Google_Display_Ads_Mockup_page-0006_1768299035163.webp"
               ].map((img, idx) => (
                 <div 
                   key={idx} 
@@ -258,13 +260,13 @@ export default function Graphics() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              "/attached_assets/JPG_official_logo_1768299944820.jpg",
-              "/attached_assets/JPG_logo_white_background_1768299944819.jpg",
-              "/attached_assets/JPG_white_logo_1768299944821.jpg",
-              "/attached_assets/JPG_black_logo_1768299944818.jpg",
-              "/attached_assets/1B386CFF_1768300369446.jpg",
-              "/attached_assets/D546C144_1768300425427.jpg",
-              "/attached_assets/JPEG_Logo2_REDUCE_1768300493465.jpg"
+              "/img/JPG_official_logo_1768299944820.webp",
+              "/img/JPG_logo_white_background_1768299944819.webp",
+              "/img/JPG_white_logo_1768299944821.webp",
+              "/img/JPG_black_logo_1768299944818.webp",
+              "/img/1B386CFF_1768300369446.webp",
+              "/img/D546C144_1768300425427.webp",
+              "/img/JPEG_Logo2_REDUCE_1768300493465.webp"
             ].map((img, index) => (
               <div key={index} className="rounded-lg overflow-hidden border border-white/5 bg-white/5 hover-elevate transition-all duration-500">
                 <img 
@@ -281,24 +283,24 @@ export default function Graphics() {
           </div>
         </section>
 
-        {/* WHERE IT ALL BEGAN - CHURCH */}
+        {/* WHERE IT ALL BEGAN: CHURCH */}
         <section id="where-it-all-began" className="space-y-12 pb-20">
           <div className="text-left space-y-4">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter uppercase font-display">WHERE IT ALL BEGAN - CHURCH</h2>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter uppercase font-display">WHERE IT ALL BEGAN: CHURCH</h2>
             <div className="w-24 h-1 bg-[#4db300]" />
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <p className="text-xl md:text-2xl text-white/70 leading-relaxed font-light">
-                With the onslaught of the novel coronavirus, my role as my church's graphic designer really had it in for me. 
-                To remedy this, a need was realized for graphics and social media content.
+                When COVID hit, church moved online almost overnight, and suddenly every service, meeting and event needed
+                its own graphic. As my church's designer, that kept me very busy.
               </p>
             </div>
             
             <div className="rounded-xl overflow-hidden border border-white/10 bg-white/5 shadow-2xl hover-elevate transition-all duration-500">
               <img 
-                src="/attached_assets/Church@Home_1764787849253_1768301139380.png" 
+                src="/img/Church-Home_1764787849253_1768301139380.webp" 
                 alt="Church@Home Graphic Design"
                 loading="lazy"
                 className="w-full h-auto block"

@@ -1,3 +1,4 @@
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { useProjects } from "@/hooks/use-projects";
@@ -5,6 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import videoEditsVideo from "@assets/website_makes_video_edits_1768047856234.mp4";
 
 export default function VideoEdits() {
+  usePageMeta("/video");
   const { isLoading } = useProjects();
 
   const youtubeVideos = [
@@ -81,13 +83,13 @@ export default function VideoEdits() {
             <div className="grid grid-cols-2 gap-6">
               <div className="aspect-[9/16] rounded-xl overflow-hidden shadow-xl hover-elevate transition-all duration-500 bg-black">
                 <video controls preload="metadata" className="w-full h-full object-cover">
-                  <source src="/attached_assets/edgars3_1768304970705.mp4" type="video/mp4" />
+                  <source src="/video/edgars.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>
               <div className="aspect-[9/16] rounded-xl overflow-hidden shadow-xl hover-elevate transition-all duration-500 bg-black">
                 <video controls preload="metadata" className="w-full h-full object-cover">
-                  <source src="/attached_assets/Perfume_ASMR_1768370424181.mp4" type="video/mp4" />
+                  <source src="/video/perfume-asmr.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>

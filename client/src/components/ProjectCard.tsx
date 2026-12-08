@@ -110,7 +110,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <div className="w-full bg-black aspect-video md:aspect-[21/9] relative flex items-center justify-center group/modal overflow-hidden">
             {project.type === "video" || project.type === "music" ? (
               <ReactPlayer 
-                url={project.mediaUrl} 
+                src={project.mediaUrl} 
                 width="100%" 
                 height="100%" 
                 controls

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import abkPhoto from "@assets/AOBAKWE_expanded_(8)_1768045734543.png";
-import amsLogo from "@assets/AMS_LogoTransparent_White_1768045691519.png";
+const abkPhoto = "/img/aobakwe-hero.webp";
+const amsLogo = "/img/AMS_LogoTransparent_White_1768045691519.webp";
 
 export function Hero() {
   return (
@@ -10,7 +10,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         <img 
           src={abkPhoto} 
-          alt="Background" 
+          alt="Portrait of Aobakwe More" 
           className="w-full h-full object-cover opacity-80 object-[center_top] md:object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/40" />
@@ -20,7 +20,7 @@ export function Hero() {
       <div className="relative z-20 text-center w-full mt-[-3rem] md:mt-[-3rem]">
         <img 
           src={amsLogo} 
-          alt="AMS Aobakwe Makes Stuff" 
+          alt="Aobakwe Makes Stuff" 
           className="h-24 md:h-48 mx-auto object-contain"
         />
       </div>
@@ -64,23 +64,40 @@ export function Hero() {
             This website is a showcase, if you will, of the things I've built and explored along the way.
           </p>
           <p className="font-normal opacity-90">
-            Click below to pique your interest.
+            Have a look around:
           </p>
         </div>
       </div>
 
       {/* Bottom Navigation Buttons */}
-      <div className="relative z-20 flex flex-col md:flex-row gap-4 w-full max-w-4xl px-6 mb-8">
-        <Link href="/graphics" className="flex-1">
-          <button className="w-full py-4 px-6 border-2 border-white/20 rounded-full hover:bg-white hover:text-black transition-all duration-300 text-[10px] tracking-widest uppercase font-medium">
-            AOBAKWE MAKES GRAPHICS
-          </button>
+      <div className="relative z-20 w-full max-w-4xl px-6 mb-8 flex flex-col items-center gap-5">
+      <div className="flex flex-col md:flex-row gap-4 w-full">
+        <Link
+          href="/graphics"
+          className="flex-1 block text-center py-4 px-6 border-2 border-white/20 rounded-full hover:bg-white hover:text-black transition-all duration-300 text-[10px] tracking-widest uppercase font-medium"
+        >
+          Aobakwe makes graphics
         </Link>
-        <Link href="/video" className="flex-1">
-          <button className="w-full py-4 px-6 border-2 border-white/20 rounded-full hover:bg-white hover:text-black transition-all duration-300 text-[10px] tracking-widest uppercase font-medium">
-            AOBAKWE MAKES VIDEO EDITS
-          </button>
+        <Link
+          href="/video"
+          className="flex-1 block text-center py-4 px-6 border-2 border-white/20 rounded-full hover:bg-white hover:text-black transition-all duration-300 text-[10px] tracking-widest uppercase font-medium"
+        >
+          Aobakwe makes video edits
         </Link>
+      </div>
+      <div className="flex gap-6 text-[11px] tracking-widest uppercase text-white/80">
+        <a href="mailto:aobakwemore1@gmail.com" className="hover:text-white underline-offset-4 hover:underline">
+          Email me
+        </a>
+        <a
+          href="https://www.linkedin.com/in/aobakwe-more/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-white underline-offset-4 hover:underline"
+        >
+          LinkedIn
+        </a>
+      </div>
       </div>
     </section>
   );

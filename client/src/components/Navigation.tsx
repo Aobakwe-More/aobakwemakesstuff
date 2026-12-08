@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { href: "/video", label: "Video Edits" },
 ];
 
-import amsLogoDark from "@assets/AMS_LogoTransparent_1768048925068.png";
+const amsLogoDark = "/img/AMS_LogoTransparent_1768048925068.webp";
 
 export function Navigation() {
   const [location] = useLocation();
@@ -40,7 +40,7 @@ export function Navigation() {
           <Link href="/" className="flex items-center group cursor-pointer">
             <img 
               src={amsLogoDark} 
-              alt="AMS" 
+              alt="Aobakwe Makes Stuff, home" 
               className="h-10 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
             />
           </Link>
@@ -72,11 +72,19 @@ export function Navigation() {
                 </Link>
               );
             })}
+            <a
+              href="mailto:aobakwemore1@gmail.com"
+              className="relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-black/60 hover:text-black hover:bg-black/5"
+            >
+              Contact
+            </a>
           </nav>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
             className="md:hidden p-2 rounded-lg hover:bg-black/5 transition-colors text-black"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -109,6 +117,12 @@ export function Navigation() {
                   {item.label}
                 </Link>
               ))}
+              <a
+                href="mailto:aobakwemore1@gmail.com"
+                className="px-4 py-3 rounded-xl text-lg font-medium transition-colors text-black hover:bg-black/5"
+              >
+                Contact
+              </a>
             </nav>
           </motion.div>
         )}

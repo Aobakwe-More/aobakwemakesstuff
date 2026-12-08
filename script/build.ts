@@ -1,64 +1,35 @@
-import { build as esbuild } from "esbuild";
 import { build as viteBuild } from "vite";
-import { rm, readFile } from "fs/promises";
+import { rm, readFile, writeFile } from "fs/promises";
+import { PAGE_META, SITE_URL } from "../client/src/lib/pages";
 
-// server deps to bundle to reduce openat(2) syscalls
-// which helps cold start times
-const allowlist = [
-  "@google/generative-ai",
-  "axios",
-  "connect-pg-simple",
-  "cors",
-  "date-fns",
-  "drizzle-orm",
-  "drizzle-zod",
-  "express",
-  "express-rate-limit",
-  "express-session",
-  "jsonwebtoken",
-  "memorystore",
-  "multer",
-  "nanoid",
-  "nodemailer",
-  "openai",
-  "passport",
-  "passport-local",
-  "pg",
-  "stripe",
-  "uuid",
-  "ws",
-  "xlsx",
-  "zod",
-  "zod-validation-error",
-];
-
+// Builds the static site for GitHub Pages.
+// GitHub Pages has no single-page-app fallback, so each route gets its own
+// HTML file (graphics.html is served at /graphics) with the right title and
+// share preview. 404.html covers anything else.
 async function buildAll() {
   await rm("dist", { recursive: true, force: true });
-
-  console.log("building client...");
   await viteBuild();
 
-  console.log("building server...");
-  const pkg = JSON.parse(await readFile("package.json", "utf-8"));
-  const allDeps = [
-    ...Object.keys(pkg.dependencies || {}),
-    ...Object.keys(pkg.devDependencies || {}),
-  ];
-  const externals = allDeps.filter((dep) => !allowlist.includes(dep));
+  const template = await readFile("dist/index.html", "utf-8");
+  const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-  await esbuild({
-    entryPoints: ["server/index.ts"],
-    platform: "node",
-    bundle: true,
-    format: "cjs",
-    outfile: "dist/index.cjs",
-    define: {
-      "process.env.NODE_ENV": '"production"',
-    },
-    minify: true,
-    external: externals,
-    logLevel: "info",
-  });
+  for (const [route, meta] of Object.entries(PAGE_META)) {
+    const url = SITE_URL + (route === "/" ? "/" : route);
+    const html = template
+      .replace(/<title>.*?<\/title>/, `<title>${esc(meta.title)}</title>`)
+      .replace(/(name="description" content=")[^"]*/, `$1${esc(meta.description)}`)
+      .replace(/(property="og:title" content=")[^"]*/, `$1${esc(meta.title)}`)
+      .replace(/(name="twitter:title" content=")[^"]*/, `$1${esc(meta.title)}`)
+      .replace(/(property="og:description" content=")[^"]*/, `$1${esc(meta.description)}`)
+      .replace(/(name="twitter:description" content=")[^"]*/, `$1${esc(meta.description)}`)
+      .replace(/(property="og:url" content=")[^"]*/, `$1${url}`)
+      .replace(/(rel="canonical" href=")[^"]*/, `$1${url}`);
+    const file = route === "/" ? "dist/index.html" : `dist${route}.html`;
+    await writeFile(file, html);
+    console.log(`wrote ${file}`);
+  }
+  await writeFile("dist/404.html", template);
+  await writeFile("dist/.nojekyll", "");
 }
 
 buildAll().catch((err) => {
