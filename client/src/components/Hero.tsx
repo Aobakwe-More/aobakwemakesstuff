@@ -5,19 +5,20 @@ const amsLogo = "/img/AMS_LogoTransparent_White_1768045691519.webp";
 
 export function Hero() {
   return (
-    <section className="relative min-h-[140vh] md:min-h-screen flex flex-col items-center justify-between overflow-hidden bg-black text-white pt-0 pb-8 md:pt-0 md:pb-8">
+    <section className="relative min-h-screen flex flex-col items-center justify-between overflow-hidden bg-black text-white pt-0 pb-8 md:pt-0 md:pb-6">
       {/* Background Image Wash */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-x-0 top-0 h-[100svh] md:h-auto md:inset-0 z-0">
         <img 
           src={abkPhoto} 
           alt="Portrait of Aobakwe More" 
           className="w-full h-full object-cover opacity-80 object-[center_top] md:object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/40" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-black md:hidden" />
       </div>
 
       {/* Top Logo Section */}
-      <div className="relative z-20 text-center w-full mt-[-3rem] md:mt-[-3rem]">
+      <div className="relative z-20 text-center w-full mt-[13svh] md:-mt-6">
         <img 
           src={amsLogo} 
           alt="Aobakwe Makes Stuff" 
@@ -26,9 +27,9 @@ export function Hero() {
       </div>
 
       {/* Main Content Grid */}
-      <div className="relative z-10 w-full px-6 flex flex-col md:flex-row md:justify-between items-center md:items-end gap-12 md:gap-0 -mt-12 md:-mt-20">
+      <div className="relative z-10 w-full px-6 flex flex-col md:flex-row md:justify-between items-center md:items-end gap-12 md:gap-0 -mt-6 md:mt-28">
         {/* Left Text */}
-        <div className="mt-12 md:mt-0 md:max-w-xs lg:max-w-sm space-y-1 md:space-y-4 text-sm md:text-base font-light leading-relaxed drop-shadow-lg text-left md:ml-12 lg:ml-24">
+        <div className="order-2 md:order-none md:max-w-xs lg:max-w-sm space-y-1 md:space-y-4 text-sm md:text-base font-light leading-relaxed drop-shadow-lg text-left md:ml-12 lg:ml-24">
           <p>Hi there!</p>
           <p>My name is Aobakwe, but most people just call me ABK :)</p>
           <p className="max-w-[320px]">
@@ -53,11 +54,11 @@ export function Hero() {
           </p>
         </div>
 
-        {/* Center Space - visible and taller on mobile to clear face */}
-        <div className="h-[60vh] md:hidden" />
+        {/* On phones this keeps the face clear: logo above the head, text below it */}
+        <div className="order-1 h-[46svh] md:hidden" />
 
         {/* Right Text */}
-        <div className="md:max-w-xs lg:max-w-sm space-y-4 md:space-y-6 text-sm md:text-base font-light leading-relaxed drop-shadow-lg text-left md:text-right md:mr-12 lg:mr-24 pb-0">
+        <div className="order-3 md:order-none md:max-w-xs lg:max-w-sm space-y-4 md:space-y-6 text-sm md:text-base font-light leading-relaxed drop-shadow-lg text-left md:text-right md:mr-12 lg:mr-24 pb-0">
           <p>
             Since my teen years, I've grown in different skills and creative interests. 
             Some were just hobbies, some were entrepreneurial, and some even became career stepping stones. 
@@ -70,7 +71,7 @@ export function Hero() {
       </div>
 
       {/* Bottom Navigation Buttons */}
-      <div className="relative z-20 w-full max-w-4xl px-6 mb-8 flex flex-col items-center gap-5">
+      <div className="relative z-20 w-full max-w-4xl px-6 mb-2 md:mb-0 flex flex-col items-center gap-5">
       <div className="flex flex-col md:flex-row gap-4 w-full">
         <Link
           href="/graphics"
