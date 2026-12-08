@@ -18,7 +18,7 @@ export function Hero() {
       </div>
 
       {/* Top Logo Section */}
-      <div className="relative z-20 text-center w-full mt-[13svh] md:-mt-6">
+      <div className="relative z-20 text-center w-full mt-[11svh] md:-mt-10">
         <img 
           src={amsLogo} 
           alt="Aobakwe Makes Stuff" 
@@ -27,7 +27,7 @@ export function Hero() {
       </div>
 
       {/* Main Content Grid */}
-      <div className="relative z-10 w-full px-6 flex flex-col md:flex-row md:justify-between items-center md:items-end gap-12 md:gap-0 -mt-6 md:mt-28">
+      <div className="relative z-10 w-full px-6 flex flex-col md:flex-row md:justify-between items-center md:items-end gap-12 md:gap-0 -mt-6 md:mt-16">
         {/* Left Text */}
         <div className="order-2 md:order-none md:max-w-xs lg:max-w-sm space-y-1 md:space-y-4 text-sm md:text-base font-light leading-relaxed drop-shadow-lg text-left md:ml-12 lg:ml-24">
           <p>Hi there!</p>
