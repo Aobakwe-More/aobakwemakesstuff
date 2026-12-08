@@ -18,11 +18,11 @@ export function Hero() {
       </div>
 
       {/* Top Logo Section */}
-      <div className="relative z-20 text-center w-full mt-[11svh] md:-mt-4">
+      <div className="relative z-20 text-center w-full mt-[11svh] md:-mt-6">
         <img 
           src={amsLogo} 
           alt="Aobakwe Makes Stuff" 
-          className="h-24 md:h-36 mx-auto object-contain"
+          className="h-24 md:h-[10.5rem] mx-auto object-contain"
         />
       </div>
 
