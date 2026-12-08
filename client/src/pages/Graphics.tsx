@@ -25,7 +25,6 @@ export default function Graphics() {
 
   const logosProjects = [
     "Nelson Jantjie Ultrasound Diagnostics",
-    "Amanda Hendricks Logo",
     "WholenessWithD Logo",
     "Grace Empowered Logo",
     "Mkholo Logo",
