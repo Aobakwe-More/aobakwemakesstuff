@@ -1,5 +1,40 @@
 [
       {
+        "title": "Boontjieskraal & The Look",
+        "description": "Logo and event marketing for Boontjieskraal, a wedding, conference and incubation venue on a farm outside Kimberley, and The Look Hair & Beauty Spa, part of the same business. I designed the logo, the Ladies Night Sleepover posters as the offer changed from month to month, the spa's package price list and the Kimberley All White Picnic Day poster.",
+        "type": "graphic",
+        "mediaUrl": "/img/bk-logo-black.webp",
+        "thumbnailUrl": "/img/bk-logo-black.webp",
+        "featured": true,
+        "tags": ["Logos"],
+        "gallery": [
+          "/img/bk-logo-black.webp",
+          "/img/bk-logo-cream.webp",
+          "/img/bk-ladies-night-print.webp",
+          "/img/bk-ladies-night-brown.webp",
+          "/img/bk-ladies-night-facebook.webp",
+          "/img/look-spa-price-list.webp",
+          "/img/look-spa-facebook.webp",
+          "/img/bk-all-white-picnic.webp"
+        ]
+      },
+      {
+        "title": "The Well Church",
+        "description": "Welcome graphics for The Well Church in Yerevan, Armenia. Working with the church's existing logo, I built a sunset scene around a desert well and set it up as a presentation slide, a square post and an Instagram story.",
+        "type": "graphic",
+        "mediaUrl": "/img/tw-phones.webp",
+        "thumbnailUrl": "/img/tw-phones.webp",
+        "featured": true,
+        "tags": ["Logos"],
+        "gallery": [
+          "/img/tw-phones.webp",
+          "/img/tw-screen.webp",
+          "/img/tw-slide.webp",
+          "/img/tw-square.webp",
+          "/img/tw-story.webp"
+        ]
+      },
+      {
         "title": "Nelson Jantjie Ultrasound Diagnostics",
         "description": "Branding and print for a new mobile ultrasound practice serving Botshabelo and Thaba Nchu. I designed the logo, a trifold brochure, A1 posters and a car sticker. The brochure and posters come in English and Sesotho so they reach the patients who'll actually read them, with the Sesotho version built from the client's own translation.",
         "type": "graphic",

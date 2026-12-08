@@ -25,10 +25,12 @@ export default function Graphics() {
 
   const logosProjects = [
     "Nelson Jantjie Ultrasound Diagnostics",
+    "Boontjieskraal & The Look",
     "WholenessWithD Logo",
     "Grace Empowered Logo",
     "Mkholo Logo",
-    "Godfidence Logo"
+    "Godfidence Logo",
+    "The Well Church"
   ];
 
   const wtcProject = projects?.find(p => p.title === "WeThinkCode Branding");
