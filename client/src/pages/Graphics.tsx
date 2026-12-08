@@ -170,8 +170,11 @@ export default function Graphics() {
         description="My graphic design journey started in my early teens, making stuff for my home church. From there I built a small business, worked on personal projects, and eventually designed at WeThinkCode_ (the software development academy I attended)."
         showGradient={false}
         darkText={true}
-        className="min-h-0 pt-20 pb-12 md:pt-12 md:pb-10"
-      />
+        className="min-h-0 pt-20 pb-12 md:pt-12 md:pb-8"
+      >
+        {/* Keeps the hero at its original height so the video's title text stays in view. */}
+        <div aria-hidden="true" className="h-0 md:h-[43px]" />
+      </PageHero>
 
       <SectionBar />
 
@@ -282,11 +285,14 @@ export default function Graphics() {
           </div>
 
           <div className="space-y-6">
-            <SubTitle title="Lenyora Civil & Construction" note="The redrawn logo in its full colour, light and dark versions." />
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
-              {LENYORA.map((img, i) => (
-                <Frame key={img} src={img} alt={`Lenyora logo version ${i + 1}`} className="aspect-[1191/842]" />
-              ))}
+            <SubTitle title="Lenyora Civil & Construction" note="Drag to compare the client's original with the redraw, alongside the colour, light and dark versions." />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+              <BeforeAfter before="/img/lenyora-before.webp" after="/img/lenyora-after.webp" label="Full logo" />
+              <div className="grid grid-cols-2 gap-3 md:gap-4">
+                {LENYORA.map((img, i) => (
+                  <Frame key={img} src={img} alt={`Lenyora logo version ${i + 1}`} className="aspect-[1191/842]" />
+                ))}
+              </div>
             </div>
           </div>
         </section>
