@@ -37,7 +37,7 @@ export default function About() {
 
             <div className="pt-4 border-t border-border">
                <a 
-                 href="mailto:hello@example.com" 
+                 href="mailto:aobakwemore1@gmail.com" 
                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-all hover:shadow-lg hover:shadow-primary/25"
                >
                  <Mail className="w-4 h-4" />
