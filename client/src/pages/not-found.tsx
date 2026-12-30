@@ -13,7 +13,7 @@ export default function NotFound() {
         <img src={amsLogo} alt="Aobakwe Makes Stuff, home" className="h-28 md:h-40 mx-auto object-contain" />
       </Link>
       <h1 className="mt-6 text-2xl md:text-4xl font-bold leading-snug [text-wrap:balance]">
-        Aobakwe <span className="bg-[#3d8c00] px-2">hasn't made</span> this page.
+        Aobakwe <span className="bg-[#3d8c00] px-2 whitespace-nowrap">hasn't made</span> this page.
       </h1>
       <p className="mt-4 max-w-sm text-base font-light leading-relaxed text-white/80 [text-wrap:balance]">
         The address may have a typo, or the page is no longer here.
